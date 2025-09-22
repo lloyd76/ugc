@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ugorge by Charlene — Premium Makeup & Beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .font-geist { font-family: 'Geist', sans-serif !important; }
+        .placeholder-image {
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .add-to-cart-btn {
+            transition: all 0.2s ease;
+        }
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+        }
+        .category-filter {
+            transition: all 0.2s ease;
+        }
+        .category-filter.active {
+            background-color: rgba(217, 70, 239, 0.2);
+            color: white;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #d946ef;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #d946ef;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="bg-neutral-50 text-zinc-900 antialiased" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';">
+    
+    <!-- Top Announcement Bar -->
+    <div class="bg-fuchsia-600 text-white text-center py-2 text-sm">
+        Free shipping on all orders over $50 | Use code WELCOME15 for 15% off your first order
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative max-w-6xl mx-auto mt-4 bg-white rounded-3xl px-6 py-3 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-lg font-medium tracking-tight font-geist text-fuchsia-700">Ugorge by Charlene</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#products" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700">Products</a>
+                    <a href="#collections" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700">Collections</a>
+                    <a href="#about" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700">About</a>
+                    <a href="#" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700">
+                        <i data-lucide="search" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700 relative">
+                        <i data-lucide="user" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700 relative">
+                        <i data-lucide="heart" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#" class="text-sm transition-colors font-geist text-neutral-600 hover:text-fuchsia-700 relative">
+                        <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-10 pb-10">
+        <div class="relative max-w-6xl mx-auto min-h-[500px] flex flex-col bg-white rounded-3xl px-10 py-10 shadow-md overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-50 to-pink-50 z-0"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center relative z-10">
+                <div class="flex flex-col justify-center">
+                    <h1 class="text-5xl md:text-6xl font-bold tracking-tight font-geist text-fuchsia-900 mb-6">
+                        Beauty that <span class="text-fuchsia-600">Empowers</span>
+                    </h1>
+                    <p class="text-lg font-geist text-neutral-600 mb-8">
+                        Premium, cruelty-free makeup crafted with care for all skin types and tones. 
+                        Discover your perfect look with our inclusive range of products.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="flex gap-2 bg-fuchsia-600 hover:bg-fuchsia-700 transition-colors text-sm text-white font-geist font-medium rounded-full px-6 py-4 items-center justify-center">
+                            Shop Now
+                            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </button>
+                        <button class="flex gap-2 ring-1 ring-fuchsia-600 text-fuchsia-600 hover:bg-fuchsia-50 transition-colors text-sm font-geist font-medium rounded-full px-6 py-4 items-center justify-center">
+                            View Collections
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center">
+                    <div class="w-full h-80 placeholder-image bg-gradient-to-br from-fuchsia-100 to-pink-100 rounded-2xl shadow-inner">
+                        [Hero Product Image]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-10">
+        <div class="relative max-w-6xl mx-auto bg-white rounded-3xl px-10 py-10 shadow-md">
+            <h2 class="text-3xl font-bold text-center text-fuchsia-900 tracking-tight font-geist mb-12">Shop By Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="#" class="category-filter active flex flex-col items-center p-6 rounded-xl bg-fuchsia-50 border border-fuchsia-100 transition-all hover:shadow-md">
+                    <div class="w-16 h-16 rounded-full bg-fuchsia-100 flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="h-8 w-8 text-fuchsia-600"></i>
+                    </div>
+                    <span class="font-geist font-medium text-fuchsia-900">Makeup</span>
+                </a>
+                <a href="#" class="category-filter flex flex-col items-center p-6 rounded-xl bg-pink-50 border border-pink-100 transition-all hover:shadow-md">
+                    <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mb-4">
+                        <i data-lucide="leaf" class="h-8 w-8 text-pink-600"></i>
+                    </div>
+                    <span class="font-geist font-medium text-pink-900">Skincare</span>
+                </a>
+                <a href="#" class="category-filter flex flex-col items-center p-6 rounded-xl bg-purple-50 border border-purple-100 transition-all hover:shadow-md">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4">
+                        <i data-lucide="brush" class="h-8 w-8 text-purple-600"></i>
+                    </div>
+                    <span class="font-geist font-medium text-purple-900">Brushes</span>
+                </a>
+                <a href="#" class="category-filter flex flex-col items-center p-6 rounded-xl bg-rose-50 border border-rose-100 transition-all hover:shadow-md">
+                    <div class="w-16 h-16 rounded-full bg-rose-100 flex items-center justify-center mb-4">
+                        <i data-lucide="gift" class="h-8 w-8 text-rose-600"></i>
+                    </div>
+                    <span class="font-geist font-medium text-rose-900">Sets & Kits</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-10">
+        <div class="relative max-w-6xl mx-auto bg-white rounded-3xl px-10 py-10 shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-10">
+                <h2 class="text-3xl font-bold text-fuchsia-900 tracking-tight font-geist">Featured Products</h2>
+                <div class="flex gap-2 mt-4 md:mt-0">
+                    <button class="px-4 py-2 rounded-full text-sm font-geist bg-fuchsia-600 text-white">All</button>
+                    <button class="px-4 py-2 rounded-full text-sm font-geist bg-fuchsia-100 text-fuchsia-700">New</button>
+                    <button class="px-4 py-2 rounded-full text-sm font-geist bg-fuchsia-100 text-fuchsia-700">Bestsellers</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl border border-gray-100 p-4 flex flex-col">
+                    <div class="relative mb-4">
+                        <div class="w-full h-60 placeholder-image rounded-lg bg-gray-100">
+                            [Product Image]
+                        </div>
+                        <span class="discount-badge">-15%</span>
+                        <button class="absolute top-2 left-2 bg-white rounded-full p-2 shadow-md">
+                            <i data-lucide="heart" class="h-4 w-4 text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center mb-2">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-gray-300 text-gray-300"></i>
+                            </div>
+                            <span class="text-xs text-gray-500 ml-2">(128)</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900 font-geist mb-1">Perfect Match Foundation</h3>
+                        <p class="text-sm text-gray-500 mb-3">Weightless, buildable coverage</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-bold text-fuchsia-700">$32.30</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">$38.00</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-full p-2">
+                                <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl border border-gray-100 p-4 flex flex-col">
+                    <div class="relative mb-4">
+                        <div class="w-full h-60 placeholder-image rounded-lg bg-gray-100">
+                            [Product Image]
+                        </div>
+                        <button class="absolute top-2 left-2 bg-white rounded-full p-2 shadow-md">
+                            <i data-lucide="heart" class="h-4 w-4 text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center mb-2">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                            </div>
+                            <span class="text-xs text-gray-500 ml-2">(94)</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900 font-geist mb-1">Velvet Matte Lipstick</h3>
+                        <p class="text-sm text-gray-500 mb-3">Long-lasting, hydrating matte</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-bold text-fuchsia-700">$26.00</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-full p-2">
+                                <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl border border-gray-100 p-4 flex flex-col">
+                    <div class="relative mb-4">
+                        <div class="w-full h-60 placeholder-image rounded-lg bg-gray-100">
+                            [Product Image]
+                        </div>
+                        <span class="discount-badge">-10%</span>
+                        <button class="absolute top-2 left-2 bg-white rounded-full p-2 shadow-md">
+                            <i data-lucide="heart" class="h-4 w-4 text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center mb-2">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-gray-300 text-gray-300"></i>
+                            </div>
+                            <span class="text-xs text-gray-500 ml-2">(67)</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900 font-geist mb-1">Enchanted Eyeshadow Palette</h3>
+                        <p class="text-sm text-gray-500 mb-3">18 highly pigmented shades</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-bold text-fuchsia-700">$46.80</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">$52.00</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-full p-2">
+                                <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-xl border border-gray-100 p-4 flex flex-col">
+                    <div class="relative mb-4">
+                        <div class="w-full h-60 placeholder-image rounded-lg bg-gray-100">
+                            [Product Image]
+                        </div>
+                        <button class="absolute top-2 left-2 bg-white rounded-full p-2 shadow-md">
+                            <i data-lucide="heart" class="h-4 w-4 text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="flex items-center mb-2">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>
+                            </div>
+                            <span class="text-xs text-gray-500 ml-2">(142)</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900 font-geist mb-1">Glow Serum</h3>
+                        <p class="text-sm text-gray-500 mb-3">Vitamin C enriched brightening serum</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-bold text-fuchsia-700">$45.00</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-full p-2">
+                                <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="border border-fuchsia-600 text-fuchsia-600 hover:bg-fuchsia-600 hover:text-white transition-colors font-geist font-medium rounded-full px-8 py-3">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="py-10">
+        <div class="relative max-w-6xl mx-auto bg-gradient-to-r from-fuchsia-600 to-purple-600 rounded-3xl px-10 py-10 text-white overflow-hidden">
+            <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-10">
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2Utb3BhY2l0eT0iMC4zIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyOCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjIwIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMTIiLz48L2c+PC9zdmc+')]"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center relative z-10">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight font-geist mb-4">Summer Glow Collection</h2>
+                    <p class="text-fuchsia-100 mb-6">Get ready for summer with our limited edition collection featuring bright colors and sun-kissed shades.</p>
+                    <ul class="space-y-2 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="h-5 w-5 text-fuchsia-200"></i>
+                            <span>Limited edition packaging</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="h-5 w-5 text-fuchsia-200"></i>
+                            <span>Exclusive summer shades</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="h-5 w-5 text-fuchsia-200"></i>
+                            <span>Free tote bag with purchase</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center gap-4">
+                        <button class="bg-white text-fuchsia-600 hover:bg-fuchsia-50 font-geist font-medium rounded-full px-6 py-3">
+                            Shop Collection
+                        </button>
+                        <div class="text-sm">
+                            <span class="block">Offer ends in:</span>
+                            <span class="font-bold">05d : 12h : 37m</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center">
+                    <div class="w-full h-64 placeholder-image bg-white/20 rounded-2xl flex items-center justify-center text-white">
+                        [Summer Collection Image]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-10">
+        <div class="relative max-w-6xl mx-auto bg-white rounded-3xl px-10 py-10 shadow-md">
+            <h2 class="text-3xl font-bold text-center text-fuchsia-900 tracking-tight font-geist mb-12">What Our Customers Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-fuchsia-50 rounded-xl p-6">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The foundation is incredible! It matches my skin tone perfectly and feels like I'm not wearing anything at all."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-full bg-fuchsia-200 flex items-center justify-center text-fuchsia-800 font-medium">S</div>
+                        <div>
+                            <p class="font-geist font-medium text-gray-900">Sarah M.</p>
+                            <p class="text-xs text-gray-500">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-fuchsia-50 rounded-xl p-6">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">"I've never found a lipstick that stays on all day without drying my lips. This is a game changer!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-full bg-fuchsia-200 flex items-center justify-center text-fuchsia-800 font-medium">J</div>
+                        <div>
+                            <p class="font-geist font-medium text-gray-900">Jessica T.</p>
+                            <p class="text-xs text-gray-500">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-fuchsia-50 rounded-xl p-6">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The eyeshadow palette has the most beautiful pigmentation. The colors blend like a dream and last all day."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-full bg-fuchsia-200 flex items-center justify-center text-fuchsia-800 font-medium">M</div>
+                        <div>
+                            <p class="font-geist font-medium text-gray-900">Maya L.</p>
+                            <p class="text-xs text-gray-500">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-10">
+        <div class="relative max-w-6xl mx-auto bg-white rounded-3xl px-10 py-10 shadow-md text-center">
+            <h2 class="text-3xl font-bold text-fuchsia-900 tracking-tight font-geist mb-4">Join Our Beauty Community</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">Subscribe to our newsletter for exclusive offers, beauty tips, and early access to new products.</p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="flex-1 border border-gray-300 rounded-full px-5 py-3 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                <button class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-geist font-medium rounded-full px-6 py-3">
+                    Subscribe
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-4">By subscribing, you agree to our Terms and Privacy Policy.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative max-w-6xl mx-auto bg-white rounded-2xl px-10 py-8 shadow-md mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <span class="text-lg font-medium tracking-tight font-geist text-fuchsia-700 block mb-4">Ugorge by Charlene</span>
+                <p class="text-gray-600 text-sm mb-6">Premium, cruelty-free makeup for all skin types and tones.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-gray-500 hover:text-fuchsia-600">
+                        <i data-lucide="facebook" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-fuchsia-600">
+                        <i data-lucide="instagram" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-fuchsia-600">
+                        <i data-lucide="twitter" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-fuchsia-600">
+                        <i data-lucide="youtube" class="h-5 w-5"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-geist font-medium text-gray-900 mb-4">Shop</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Makeup</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Skincare</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Brushes & Tools</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Collections</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-geist font-medium text-gray-900 mb-4">Company</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">About Us</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Sustainability</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Careers</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Press</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Affiliates</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-geist font-medium text-gray-900 mb-4">Support</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Contact Us</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">FAQ</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Shipping & Returns</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Track Order</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-fuchsia-700 text-sm">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-500">
+            <p>© 2024 Ugorge by Charlene. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            
+            // Simple interactivity for category filters
+            document.querySelectorAll('.category-filter').forEach(filter => {
+                filter.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelectorAll('.category-filter').forEach(f => f.classList.remove('active'));
+                    filter.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
